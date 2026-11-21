@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "recurva-website",
+    "dev": "recurva-website"
+  }
+}

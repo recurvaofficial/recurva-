@@ -1,0 +1,139 @@
+import * as admin from 'firebase-admin';
+import { onCall, HttpsError } from 'firebase-functions/v2/https';
+
+admin.initializeApp();
+const db = admin.firestore();
+const storage = admin.storage();
+
+interface InviteClientData {
+  email: string;
+  fullName: string;
+}
+
+/**
+ * Callable Function: inviteClient (Admin only)
+ * - Verifies caller has admin claim, verified email, and completed MFA second factor.
+ * - Creates user in Firebase Auth.
+ * - Sets custom claim: { client: true }.
+ * - Creates profile in Firestore: profiles/{uid}.
+ * - Generates setup/password reset link for the client.
+ */
+export const inviteClient = onCall<InviteClientData>(async (request) => {
+  const auth = request.auth;
+  if (!auth) {
+    throw new HttpsError('unauthenticated', 'User must be authenticated.');
+  }
+
+  const token = auth.token;
+  const isEmailVerified = token.email_verified === true;
+  const isAdmin = token.admin === true;
+  // Second factor check (TOTP or phone)
+  const hasMfa = token.firebase?.sign_in_second_factor != null;
+
+  if (!isAdmin || !isEmailVerified || !hasMfa) {
+    throw new HttpsError(
+      'permission-denied',
+      'Requires verified admin account with second-factor authentication.'
+    );
+  }
+
+  const { email, fullName } = request.data;
+  if (!email || !fullName || typeof email !== 'string' || typeof fullName !== 'string') {
+    throw new HttpsError('invalid-argument', 'Valid email and fullName are required.');
+  }
+
+  try {
+    // 1. Create client user in Firebase Auth (email-verified by invite)
+    const userRecord = await admin.auth().createUser({
+      email,
+      emailVerified: true,
+      displayName: fullName,
+    });
+
+    const uid = userRecord.uid;
+
+    // 2. Set Custom Claim: { client: true }
+    await admin.auth().setCustomUserClaims(uid, { client: true });
+
+    // 3. Create initial profile document: profiles/{uid}
+    await db.collection('profiles').doc(uid).set({
+      ownerId: uid,
+      email,
+      fullName,
+      createdAt: admin.firestore.FieldValue.serverTimestamp(),
+    });
+
+    // 4. Generate password setup / reset link
+    const setupLink = await admin.auth().generatePasswordResetLink(email);
+
+    return {
+      uid,
+      email,
+      fullName,
+      setupLink,
+    };
+  } catch (error: any) {
+    throw new HttpsError('internal', error.message || 'Failed to invite client.');
+  }
+});
+
+interface GetSignedFileUrlData {
+  fileId: string;
+}
+
+/**
+ * Callable Function: getSignedFileUrl
+ * - Generates a 60-second temporary signed download URL for private files.
+ * - Verifies ownership or admin permissions before issuing the URL.
+ */
+export const getSignedFileUrl = onCall<GetSignedFileUrlData>(async (request) => {
+  const auth = request.auth;
+  if (!auth) {
+    throw new HttpsError('unauthenticated', 'Authentication required.');
+  }
+
+  const token = auth.token;
+  const isEmailVerified = token.email_verified === true;
+  const isAdmin = token.admin === true && token.firebase?.sign_in_second_factor != null;
+  const isClient = token.client === true;
+
+  if (!isEmailVerified || (!isAdmin && !isClient)) {
+    throw new HttpsError('permission-denied', 'Verified role required.');
+  }
+
+  const { fileId } = request.data;
+  if (!fileId || typeof fileId !== 'string') {
+    throw new HttpsError('invalid-argument', 'fileId is required.');
+  }
+
+  const fileDoc = await db.collection('files').doc(fileId).get();
+  if (!fileDoc.exists) {
+    throw new HttpsError('not-found', 'Item not found.');
+  }
+
+  const data = fileDoc.data()!;
+  // Client can only generate signed URLs for their own files
+  if (!isAdmin && data.ownerId !== auth.uid) {
+    throw new HttpsError('not-found', 'Item not found.');
+  }
+
+  const storagePath = data.storagePath;
+  if (!storagePath) {
+    throw new HttpsError('failed-precondition', 'File has no storagePath.');
+  }
+
+  try {
+    const bucket = storage.bucket();
+    const file = bucket.file(storagePath);
+
+    // 60-second expiration per security requirements
+    const [signedUrl] = await file.getSignedUrl({
+      action: 'read',
+      expires: Date.now() + 60 * 1000,
+    });
+
+    return { signedUrl };
+  } catch (error: any) {
+    throw new HttpsError('internal', error.message || 'Could not generate signed URL.');
+  }
+});
