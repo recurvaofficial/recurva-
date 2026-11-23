@@ -19,6 +19,7 @@ export const Footer: React.FC = () => {
         <div className="reg-mark tr" />
 
         <div
+          className="footer-top-row"
           style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -37,7 +38,7 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* Social Icons & Contact Links */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          <div className="footer-links" style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
             <a
               href="mailto:recurva.official@gmail.com?subject=Project%20Inquiry%20-%20recurva"
               style={{
@@ -109,6 +110,19 @@ export const Footer: React.FC = () => {
           </span>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 600px) {
+          .footer-top-row {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 18px !important;
+          }
+          .footer-links {
+            gap: 10px !important;
+          }
+        }
+      `}</style>
     </footer>
   );
 };

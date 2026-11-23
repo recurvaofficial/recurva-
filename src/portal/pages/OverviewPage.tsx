@@ -108,6 +108,7 @@ export const OverviewPage: React.FC = () => {
             return (
               <div
                 key={proj.id}
+                className="portal-project-card"
                 style={{
                   backgroundColor: 'var(--color-surface)',
                   border: '1px solid var(--color-border)',
@@ -210,6 +211,14 @@ export const OverviewPage: React.FC = () => {
           })}
         </div>
       )}
+
+      <style>{`
+        @media (max-width: 600px) {
+          .portal-project-card {
+            padding: 20px 16px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

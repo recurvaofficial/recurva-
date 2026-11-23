@@ -183,10 +183,11 @@ export const Nav: React.FC = () => {
         </nav>
 
         {/* Right Actions: Theme Toggle & CTA */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }} className="nav-right-actions">
           {/* Portal Link */}
           <a
             href="/portal"
+            className="nav-portal-pill"
             style={{
               fontSize: '13px',
               fontWeight: 600,
@@ -197,6 +198,7 @@ export const Nav: React.FC = () => {
               borderRadius: '999px',
               backgroundColor: 'var(--color-surface)',
               transition: 'border-color 0.2s',
+              whiteSpace: 'nowrap',
             }}
           >
             Portal
@@ -220,6 +222,7 @@ export const Nav: React.FC = () => {
               color: 'var(--color-text-primary)',
               cursor: 'pointer',
               transition: 'border-color 0.2s ease, transform 0.2s ease',
+              flexShrink: 0,
             }}
           >
             {theme === 'dark' ? (
@@ -246,7 +249,7 @@ export const Nav: React.FC = () => {
           <a
             href="#final-cta"
             onClick={(e) => handleLinkClick(e, '#final-cta')}
-            className="btn-primary"
+            className="btn-primary desktop-cta"
             style={{
               height: '44px',
               padding: '0 24px',
@@ -266,16 +269,30 @@ export const Nav: React.FC = () => {
             aria-expanded={mobileMenuOpen}
             style={{
               display: 'none',
-              background: 'none',
+              background: 'var(--color-surface)',
               border: '1px solid var(--color-border)',
               borderRadius: '8px',
-              padding: '8px 12px',
+              width: '42px',
+              height: '42px',
+              alignItems: 'center',
+              justifyContent: 'center',
               color: 'var(--color-text-primary)',
               cursor: 'pointer',
-              fontSize: '14px',
+              flexShrink: 0,
             }}
           >
-            {mobileMenuOpen ? 'Close' : 'Menu'}
+            {mobileMenuOpen ? (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            ) : (
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            )}
           </button>
         </div>
       </div>
@@ -284,58 +301,121 @@ export const Nav: React.FC = () => {
       {mobileMenuOpen && (
         <div
           style={{
-            position: 'absolute',
+            position: 'fixed',
             top: '80px',
             left: 0,
             right: 0,
-            backgroundColor: 'var(--color-midnight)',
-            borderBottom: '1px solid var(--color-border)',
-            padding: '24px 20px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '16px',
+            bottom: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.6)',
+            backdropFilter: 'blur(8px)',
             zIndex: 999,
           }}
+          onClick={() => setMobileMenuOpen(false)}
         >
-          {NAV_LINKS.map((link) => (
+          <div
+            style={{
+              backgroundColor: 'var(--color-surface)',
+              borderBottom: '1px solid var(--color-border)',
+              padding: '28px 24px 36px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '12px',
+              boxShadow: '0 20px 40px rgba(0,0,0,0.5)',
+              maxHeight: 'calc(100vh - 80px)',
+              overflowY: 'auto',
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleLinkClick(e, link.href)}
+                style={{
+                  fontFamily: 'var(--font-heading)',
+                  fontSize: '18px',
+                  fontWeight: 600,
+                  color: 'var(--color-text-primary)',
+                  textDecoration: 'none',
+                  padding: '12px 0',
+                  borderBottom: '1px solid var(--color-border)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <span>{link.label}</span>
+                <span style={{ color: 'var(--color-lavender)', fontSize: '14px' }}>→</span>
+              </a>
+            ))}
+
             <a
-              key={link.href}
-              href={link.href}
-              onClick={(e) => handleLinkClick(e, link.href)}
+              href="/portal"
               style={{
                 fontFamily: 'var(--font-heading)',
                 fontSize: '18px',
                 fontWeight: 600,
-                color: 'var(--color-text-primary)',
+                color: 'var(--color-lavender)',
                 textDecoration: 'none',
-                padding: '8px 0',
+                padding: '12px 0',
+                borderBottom: '1px solid var(--color-border)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
               }}
             >
-              {link.label}
+              <span>Client Portal</span>
+              <span
+                style={{
+                  fontSize: '10px',
+                  padding: '2px 8px',
+                  borderRadius: '999px',
+                  backgroundColor: 'var(--color-deep-violet)',
+                  border: '1px solid var(--color-border)',
+                }}
+              >
+                LOGIN
+              </span>
             </a>
-          ))}
-          <a
-            href="#final-cta"
-            onClick={(e) => handleLinkClick(e, '#final-cta')}
-            className="btn-primary"
-            style={{
-              marginTop: '8px',
-              textAlign: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            Start a project
-          </a>
+
+            <a
+              href="#final-cta"
+              onClick={(e) => handleLinkClick(e, '#final-cta')}
+              className="btn-primary"
+              style={{
+                marginTop: '16px',
+                height: '48px',
+                width: '100%',
+                fontSize: '16px',
+                fontWeight: 600,
+                textAlign: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              Start a project
+            </a>
+          </div>
         </div>
       )}
 
       <style>{`
-        @media (max-width: 768px) {
+        @media (max-width: 960px) {
           .desktop-nav-links {
             display: none !important;
           }
           .mobile-menu-btn {
-            display: block !important;
+            display: inline-flex !important;
+          }
+        }
+        @media (max-width: 768px) {
+          .desktop-cta {
+            display: none !important;
+          }
+        }
+        @media (max-width: 400px) {
+          .nav-portal-pill {
+            padding: 5px 10px !important;
+            font-size: 12px !important;
           }
         }
       `}</style>

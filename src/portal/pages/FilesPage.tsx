@@ -200,6 +200,7 @@ export const FilesPage: React.FC = () => {
 
       {/* File Upload Panel */}
       <div
+        className="file-vault-panel"
         style={{
           backgroundColor: 'var(--color-surface)',
           border: '1px solid var(--color-border)',
@@ -291,6 +292,7 @@ export const FilesPage: React.FC = () => {
 
       {/* Files List */}
       <div
+        className="file-vault-panel"
         style={{
           backgroundColor: 'var(--color-surface)',
           border: '1px solid var(--color-border)',
@@ -313,6 +315,7 @@ export const FilesPage: React.FC = () => {
             {files.map((file) => (
               <div
                 key={file.id}
+                className="file-item-row"
                 style={{
                   display: 'flex',
                   alignItems: 'center',
@@ -326,7 +329,7 @@ export const FilesPage: React.FC = () => {
                 }}
               >
                 <div>
-                  <div style={{ fontWeight: 600, fontSize: '15px', color: '#FFFFFF' }}>
+                  <div style={{ fontWeight: 600, fontSize: '15px', color: '#FFFFFF', wordBreak: 'break-all' }}>
                     {file.displayName}
                   </div>
                   <div style={{ fontSize: '12px', color: 'var(--color-muted)', marginTop: '2px' }}>
@@ -337,7 +340,7 @@ export const FilesPage: React.FC = () => {
                 <button
                   onClick={() => handleDownload(file)}
                   disabled={downloadingId === file.id}
-                  className="btn-secondary"
+                  className="btn-secondary file-download-btn"
                   style={{
                     padding: '8px 16px',
                     fontSize: '13px',
@@ -351,6 +354,21 @@ export const FilesPage: React.FC = () => {
           </div>
         )}
       </div>
+
+      <style>{`
+        @media (max-width: 600px) {
+          .file-vault-panel {
+            padding: 18px 14px !important;
+          }
+          .file-item-row {
+            padding: 12px 14px !important;
+          }
+          .file-download-btn {
+            width: 100% !important;
+            justify-content: center !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

@@ -49,17 +49,18 @@ export const TrustStrip: React.FC = () => {
     >
       <div className="container">
         <div
+          className="trust-strip-grid"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-            gap: '24px',
+            gridTemplateColumns: 'repeat(4, 1fr)',
+            gap: '16px',
             alignItems: 'center',
           }}
         >
           {TRUST_ITEMS.map((label, idx) => (
             <div
               key={idx}
-              className="trust-item"
+              className={`trust-item trust-item-${idx}`}
               style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -67,6 +68,8 @@ export const TrustStrip: React.FC = () => {
                 textAlign: 'center',
                 borderLeft: idx > 0 ? '1px solid var(--color-border)' : 'none',
                 paddingLeft: idx > 0 ? '16px' : '0',
+                paddingTop: '6px',
+                paddingBottom: '6px',
               }}
             >
               <span
@@ -84,6 +87,32 @@ export const TrustStrip: React.FC = () => {
           ))}
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 860px) {
+          .trust-strip-grid {
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 16px !important;
+          }
+          .trust-item {
+            border-left: none !important;
+            padding-left: 0 !important;
+          }
+          .trust-item-1, .trust-item-3 {
+            border-left: 1px solid var(--color-border) !important;
+            padding-left: 16px !important;
+          }
+        }
+        @media (max-width: 480px) {
+          .trust-strip-grid {
+            grid-template-columns: 1fr 1fr !important;
+            gap: 12px !important;
+          }
+          .trust-item span {
+            font-size: 13px !important;
+          }
+        }
+      `}</style>
     </section>
   );
 };

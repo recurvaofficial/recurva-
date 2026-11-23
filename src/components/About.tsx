@@ -67,7 +67,7 @@ export const About: React.FC = () => {
           {/* Left Column: Plain photo frame with registration marks */}
           <div
             ref={photoFrameRef}
-            className="card-surface"
+            className="card-surface about-founder-card"
             style={{
               position: 'relative',
               backgroundColor: 'var(--color-surface)',
@@ -83,6 +83,7 @@ export const About: React.FC = () => {
 
             {/* Plain Photo Slot with Placeholder */}
             <div
+              className="about-photo-slot"
               style={{
                 width: '100%',
                 aspectRatio: '4 / 5',
@@ -210,6 +211,16 @@ export const About: React.FC = () => {
         @media (max-width: 860px) {
           .about-split-grid {
             grid-template-columns: 1fr !important;
+            gap: 32px !important;
+          }
+        }
+        @media (max-width: 600px) {
+          .about-founder-card {
+            padding: 20px 16px !important;
+          }
+          .about-photo-slot {
+            aspect-ratio: 16 / 10 !important;
+            max-height: 220px !important;
           }
         }
       `}</style>

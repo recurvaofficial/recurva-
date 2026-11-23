@@ -145,6 +145,7 @@ export const FinalCTA: React.FC = () => {
         <form
           ref={formRef}
           onSubmit={handleSubmit}
+          className="final-cta-form"
           style={{
             backgroundColor: 'var(--color-surface)',
             border: '1px solid var(--color-border)',
@@ -381,6 +382,17 @@ export const FinalCTA: React.FC = () => {
           </div>
         </form>
       </div>
+
+      <style>{`
+        @media (max-width: 600px) {
+          #final-cta {
+            padding-bottom: 100px !important;
+          }
+          .final-cta-form {
+            padding: 24px 18px !important;
+          }
+        }
+      `}</style>
     </section>
   );
 };

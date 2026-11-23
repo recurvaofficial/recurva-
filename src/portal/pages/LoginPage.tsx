@@ -45,6 +45,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
       }}
     >
       <div
+        className="auth-card"
         style={{
           width: '100%',
           maxWidth: '440px',
@@ -272,6 +273,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate }) => {
           </a>
         </div>
       </div>
+
+      <style>{`
+        @media (max-width: 480px) {
+          .auth-card {
+            padding: 24px 18px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

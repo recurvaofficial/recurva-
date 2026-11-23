@@ -301,6 +301,7 @@ export const AdminPage: React.FC = () => {
 
       {/* Admin Tab Switcher */}
       <div
+        className="admin-tab-switcher"
         style={{
           display: 'flex',
           gap: '8px',
@@ -338,6 +339,7 @@ export const AdminPage: React.FC = () => {
       {/* Tab 1: Invite Client */}
       {activeTab === 'invite' && (
         <div
+          className="admin-form-card"
           style={{
             backgroundColor: 'var(--color-surface)',
             border: '1px solid var(--color-border)',
@@ -441,6 +443,7 @@ export const AdminPage: React.FC = () => {
       {/* Tab 2: Create Project */}
       {activeTab === 'project' && (
         <div
+          className="admin-form-card"
           style={{
             backgroundColor: 'var(--color-surface)',
             border: '1px solid var(--color-border)',
@@ -517,6 +520,7 @@ export const AdminPage: React.FC = () => {
       {/* Tab 3: Post Update */}
       {activeTab === 'update' && (
         <div
+          className="admin-form-card"
           style={{
             backgroundColor: 'var(--color-surface)',
             border: '1px solid var(--color-border)',
@@ -614,6 +618,7 @@ export const AdminPage: React.FC = () => {
       {/* Tab 4: Admin MFA Setup */}
       {activeTab === 'mfa' && (
         <div
+          className="admin-form-card"
           style={{
             backgroundColor: 'var(--color-surface)',
             border: '1px solid var(--color-border)',
@@ -696,6 +701,26 @@ export const AdminPage: React.FC = () => {
           )}
         </div>
       )}
+
+      <style>{`
+        @media (max-width: 640px) {
+          .admin-tab-switcher {
+            flex-wrap: nowrap !important;
+            overflow-x: auto !important;
+            white-space: nowrap !important;
+            padding-bottom: 8px !important;
+            -webkit-overflow-scrolling: touch !important;
+          }
+          .admin-tab-switcher button {
+            flex-shrink: 0 !important;
+            padding: 8px 12px !important;
+            font-size: 12px !important;
+          }
+          .admin-form-card {
+            padding: 20px 16px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

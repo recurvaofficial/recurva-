@@ -153,11 +153,18 @@ export const Process: React.FC = () => {
       </div>
 
       <style>{`
-        @media (max-width: 768px) {
+        @media (max-width: 1024px) and (min-width: 769px) {
           .process-ruled-row {
-            grid-template-columns: 56px 1fr !important;
+            grid-template-columns: 56px 1fr 1.4fr auto !important;
             gap: 16px !important;
             padding: 24px 16px !important;
+          }
+        }
+        @media (max-width: 768px) {
+          .process-ruled-row {
+            grid-template-columns: 44px 1fr !important;
+            gap: 12px 14px !important;
+            padding: 20px 12px !important;
           }
           .process-ruled-row > div:nth-child(3) {
             grid-column: 2 / -1 !important;
@@ -165,6 +172,7 @@ export const Process: React.FC = () => {
           .process-ruled-row > div:nth-child(4) {
             grid-column: 2 / -1 !important;
             text-align: left !important;
+            margin-top: 4px !important;
           }
         }
       `}</style>

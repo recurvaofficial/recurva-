@@ -73,7 +73,7 @@ export const Services: React.FC = () => {
         >
           {/* Left Column: Featured Service Box with registration marks */}
           <div
-            className="card-surface"
+            className="card-surface featured-service-card"
             style={{
               position: 'relative',
               padding: '36px 32px',
@@ -152,7 +152,7 @@ export const Services: React.FC = () => {
 
                 {/* Service Row */}
                 <div
-                  className="service-row"
+                  className="service-row service-row-item"
                   style={{
                     padding: '24px 16px',
                     display: 'flex',
@@ -176,7 +176,7 @@ export const Services: React.FC = () => {
                     if (arrow) arrow.style.transform = 'translateX(0)';
                   }}
                 >
-                  <div style={{ flexGrow: 1, paddingRight: '16px' }}>
+                  <div style={{ flexGrow: 1, paddingRight: '16px' }} className="service-row-text">
                     <div
                       style={{
                         display: 'flex',
@@ -210,7 +210,7 @@ export const Services: React.FC = () => {
                     </p>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexShrink: 0 }}>
+                  <div className="service-row-price" style={{ display: 'flex', alignItems: 'center', gap: '16px', flexShrink: 0 }}>
                     <span
                       style={{
                         fontSize: '13px',
@@ -259,6 +259,24 @@ export const Services: React.FC = () => {
         @media (max-width: 860px) {
           .services-layout-grid {
             grid-template-columns: 1fr !important;
+            gap: 32px !important;
+          }
+        }
+        @media (max-width: 600px) {
+          .featured-service-card {
+            padding: 24px 18px !important;
+          }
+          .service-row-item {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 12px !important;
+            padding: 20px 14px !important;
+          }
+          .service-row-text {
+            padding-right: 0 !important;
+          }
+          .service-row-price {
+            align-self: flex-start !important;
           }
         }
       `}</style>

@@ -129,7 +129,7 @@ export const Work: React.FC = () => {
                 <div className="reg-mark br" />
 
                 {/* Left/Right Text Details */}
-                <div style={{ order: isEven ? 1 : 2 }}>
+                <div style={{ order: isEven ? 1 : 2 }} className="concept-card-text">
                   <div
                     style={{
                       display: 'inline-flex',
@@ -193,6 +193,7 @@ export const Work: React.FC = () => {
 
                 {/* Browser Frame with clearly marked concept screenshot placeholder */}
                 <div
+                  className="concept-card-screen"
                   style={{
                     order: isEven ? 2 : 1,
                     backgroundColor: 'var(--color-midnight)',
@@ -281,8 +282,16 @@ export const Work: React.FC = () => {
         @media (max-width: 860px) {
           .concept-card {
             grid-template-columns: 1fr !important;
+            gap: 24px !important;
+            padding: 24px 18px !important;
             margin-left: 0 !important;
             margin-right: 0 !important;
+          }
+          .concept-card-text {
+            order: 1 !important;
+          }
+          .concept-card-screen {
+            order: 2 !important;
           }
         }
       `}</style>

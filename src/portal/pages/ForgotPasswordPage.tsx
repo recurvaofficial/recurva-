@@ -32,6 +32,7 @@ export const ForgotPasswordPage: React.FC<ForgotPasswordPageProps> = ({ onNaviga
       }}
     >
       <div
+        className="auth-card"
         style={{
           width: '100%',
           maxWidth: '440px',
@@ -154,6 +155,14 @@ export const ForgotPasswordPage: React.FC<ForgotPasswordPageProps> = ({ onNaviga
           </form>
         )}
       </div>
+
+      <style>{`
+        @media (max-width: 480px) {
+          .auth-card {
+            padding: 24px 18px !important;
+          }
+        }
+      `}</style>
     </div>
   );
 };

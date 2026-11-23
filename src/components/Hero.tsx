@@ -99,6 +99,7 @@ export const Hero: React.FC = () => {
         padding: '120px 24px 80px 24px',
         backgroundColor: 'var(--color-midnight)',
       }}
+      className="hero-section-root"
       aria-label="recurva hero introduction"
     >
       {/* 
@@ -177,6 +178,7 @@ export const Hero: React.FC = () => {
           }}
         >
           <span
+            className="hero-headline-wrapper"
             style={{
               display: 'inline-block',
               overflow: 'hidden',
@@ -204,6 +206,7 @@ export const Hero: React.FC = () => {
         {/* Subtext: High contrast against shader in both dark and light themes */}
         <p
           ref={subtextRef}
+          className="hero-subtext"
           style={{
             fontSize: 'clamp(15px, 2vw, 18px)',
             lineHeight: '28px',
@@ -252,12 +255,21 @@ export const Hero: React.FC = () => {
       </div>
 
       <style>{`
-        @media (max-width: 580px) {
+        @media (max-width: 680px) {
+          .hero-section-root {
+            padding: 100px 16px 60px 16px !important;
+          }
+          .hero-headline-wrapper {
+            overflow: visible !important;
+            padding-bottom: 4px !important;
+            margin-bottom: 0 !important;
+          }
           .hero-headline-text {
             white-space: normal !important;
           }
-        }
-        @media (max-width: 600px) {
+          .hero-subtext {
+            margin-bottom: 28px !important;
+          }
           .hero-buttons-group {
             flex-direction: column !important;
             gap: 12px !important;

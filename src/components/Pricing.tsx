@@ -142,6 +142,7 @@ export const Pricing: React.FC = () => {
             return (
               <div
                 key={tier.id}
+                className="pricing-tier-card"
                 style={{
                   position: 'relative',
                   padding: '32px 28px',
@@ -289,6 +290,7 @@ export const Pricing: React.FC = () => {
 
         {/* Care Plan Row */}
         <div
+          className="care-plan-banner"
           style={{
             marginTop: '24px',
             padding: '24px 28px',
@@ -360,6 +362,20 @@ export const Pricing: React.FC = () => {
         @media (max-width: 900px) {
           .pricing-spec-grid {
             grid-template-columns: 1fr !important;
+          }
+        }
+        @media (max-width: 600px) {
+          .pricing-tier-card {
+            padding: 24px 18px !important;
+          }
+          .care-plan-banner {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            padding: 20px 16px !important;
+          }
+          .care-plan-banner .btn-secondary {
+            width: 100% !important;
+            justify-content: center !important;
           }
         }
       `}</style>
