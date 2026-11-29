@@ -15,9 +15,9 @@ const SERVICE_OPTIONS = [
 ];
 
 const BUDGET_OPTIONS = [
-  { value: 'PKR 20,000 – 35,000 ($150 - $400)', label: 'PKR 20,000 – 35,000 ($150 – $400) · Launch' },
-  { value: 'PKR 45,000 – 90,000 ($400 - $1,000)', label: 'PKR 45,000 – 90,000 ($400 – $1,000) · Build' },
-  { value: 'PKR 80,000 – 150,000 ($700 - $1,800)', label: 'PKR 80,000 – 150,000 ($700 – $1,800) · Brand + Build' },
+  { value: 'PKR 20,000 – 35,000 ($750+)', label: 'PKR 20,000 – 35,000 ($750+) · Launch' },
+  { value: 'PKR 45,000 – 90,000 ($1,800+)', label: 'PKR 45,000 – 90,000 ($1,800+) · Build' },
+  { value: 'PKR 80,000 – 150,000 ($3,200+)', label: 'PKR 80,000 – 150,000 ($3,200+) · Brand + Build' },
   { value: 'Custom / Enterprise', label: 'Custom / Monthly retainer' },
 ];
 
@@ -288,7 +288,7 @@ export const FinalCTA: React.FC = () => {
               id="budget"
               name="budget"
               options={BUDGET_OPTIONS}
-              defaultValue="PKR 45,000 – 90,000 ($400 - $1,000)"
+              defaultValue="PKR 45,000 – 90,000 ($1,800+)"
             />
           </div>
 
