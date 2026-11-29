@@ -10,7 +10,8 @@ interface ConceptProject {
   problem: string;
   tools: string[];
   metrics: string;
-  isPlaceholderScreenshot: boolean;
+  imageSrc: string;
+  imageAlt: string;
 }
 
 const PROJECTS: ConceptProject[] = [
@@ -21,7 +22,8 @@ const PROJECTS: ConceptProject[] = [
     problem: 'Eliminated manual phone reservation bottlenecks with an instant, live table availability and deposit flow.',
     tools: ['Vite', 'React', 'GSAP', 'Supabase'],
     metrics: '<0.4s load time · 100 Lighthouse performance',
-    isPlaceholderScreenshot: true,
+    imageSrc: '/images/work-restaurant.jpg',
+    imageAlt: 'Restaurant booking site concept preview',
   },
   {
     id: 'clinic-landing',
@@ -30,7 +32,8 @@ const PROJECTS: ConceptProject[] = [
     problem: 'Streamlined multi-step doctor consultation booking with zero cognitive friction on mobile screens.',
     tools: ['React', 'TypeScript', 'Tailwind', 'Formspree'],
     metrics: '3.2x higher consultation completions on mobile',
-    isPlaceholderScreenshot: true,
+    imageSrc: '/images/work-clinic.jpg',
+    imageAlt: 'Clinic landing page concept preview',
   },
   {
     id: 'business-dashboard',
@@ -39,7 +42,8 @@ const PROJECTS: ConceptProject[] = [
     problem: 'Replaced messy spreadsheet chaos with a unified, real-time operating picture for local founders.',
     tools: ['React', 'CSS Variables', 'Chart Engine', 'Vite'],
     metrics: 'Real-time telemetry without external database cost',
-    isPlaceholderScreenshot: true,
+    imageSrc: '/images/work-dashboard.jpg',
+    imageAlt: 'Small business dashboard concept preview',
   },
 ];
 
@@ -228,47 +232,35 @@ export const Work: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Screenshot Slot / Plain Frame with real concept build placeholder */}
+                  {/* Screenshot Viewport */}
                   <div
                     style={{
-                      height: '220px',
+                      width: '100%',
+                      aspectRatio: '3 / 2',
                       position: 'relative',
                       overflow: 'hidden',
-                      padding: '20px',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      textAlign: 'center',
+                      backgroundColor: 'var(--color-surface)',
                     }}
                   >
                     <div
                       className="concept-screen-inner"
                       style={{
                         width: '100%',
-                        height: '100%',
-                        border: '1px dashed var(--color-border)',
-                        borderRadius: '8px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        gap: '8px',
-                        backgroundColor: 'var(--color-surface)',
-                        padding: '16px',
+                        height: 'calc(100% + 24px)',
                       }}
                     >
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--color-lavender)" strokeWidth="1.5">
-                        <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
-                        <circle cx="8.5" cy="8.5" r="1.5" />
-                        <path d="m21 15-5-5L5 21" />
-                      </svg>
-                      <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-primary)' }}>
-                        [Screenshot Placeholder: {proj.title}]
-                      </span>
-                      <span style={{ fontSize: '11px', color: 'var(--color-muted)', fontVariantNumeric: 'tabular-nums' }}>
-                        Replace with 1200x800 production preview image
-                      </span>
+                      <img
+                        src={proj.imageSrc}
+                        alt={proj.imageAlt}
+                        loading="lazy"
+                        style={{
+                          width: '100%',
+                          height: '100%',
+                          objectFit: 'cover',
+                          objectPosition: 'top center',
+                          display: 'block',
+                        }}
+                      />
                     </div>
                   </div>
                 </div>

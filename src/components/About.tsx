@@ -81,35 +81,31 @@ export const About: React.FC = () => {
             <div className="reg-mark bl" />
             <div className="reg-mark br" />
 
-            {/* Plain Photo Slot with Placeholder */}
+            {/* Founder Portrait */}
             <div
               className="about-photo-slot"
               style={{
                 width: '100%',
                 aspectRatio: '4 / 5',
                 backgroundColor: 'var(--color-midnight)',
-                border: '1px dashed var(--color-border)',
+                border: '1px solid var(--color-border)',
                 borderRadius: '12px',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '12px',
-                padding: '20px',
-                textAlign: 'center',
+                overflow: 'hidden',
                 marginBottom: '20px',
               }}
             >
-              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-lavender)" strokeWidth="1.5">
-                <circle cx="12" cy="8" r="5" />
-                <path d="M20 21a8 8 0 1 0-16 0" />
-              </svg>
-              <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-primary)' }}>
-                [Founder Photo Slot]
-              </span>
-              <span style={{ fontSize: '11px', color: 'var(--color-muted)', fontVariantNumeric: 'tabular-nums' }}>
-                Placeholder: 800x1000 portrait
-              </span>
+              <img
+                src="/images/ceo-founder.jpg"
+                alt="Muhammad Abdullah Rashid — Founder & Lead Engineer at recurva"
+                loading="lazy"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: 'cover',
+                  objectPosition: 'center top',
+                  display: 'block',
+                }}
+              />
             </div>
 
             <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '16px' }}>
@@ -219,8 +215,11 @@ export const About: React.FC = () => {
             padding: 20px 16px !important;
           }
           .about-photo-slot {
-            aspect-ratio: 16 / 10 !important;
-            max-height: 220px !important;
+            aspect-ratio: 4 / 5 !important;
+            max-width: 300px !important;
+            max-height: 360px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
           }
         }
       `}</style>
