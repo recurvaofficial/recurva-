@@ -86,7 +86,7 @@ export const About: React.FC = () => {
               className="about-photo-slot"
               style={{
                 width: '100%',
-                aspectRatio: '4 / 5',
+                aspectRatio: '3 / 4',
                 backgroundColor: 'var(--color-midnight)',
                 border: '1px solid var(--color-border)',
                 borderRadius: '12px',
@@ -215,9 +215,9 @@ export const About: React.FC = () => {
             padding: 20px 16px !important;
           }
           .about-photo-slot {
-            aspect-ratio: 4 / 5 !important;
+            aspect-ratio: 3 / 4 !important;
             max-width: 300px !important;
-            max-height: 360px !important;
+            max-height: 400px !important;
             margin-left: auto !important;
             margin-right: auto !important;
           }

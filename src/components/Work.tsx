@@ -51,21 +51,22 @@ export const Work: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
 
-  // Signature motion: subtle translateY parallax inside browser frame as card passes viewport center
+  // Subtle entrance reveal without cropping or blurring the screenshot
   useGSAP(
     () => {
       if (!containerRef.current || prefersReduced) return;
-      const screens = containerRef.current.querySelectorAll('.concept-screen-inner');
+      const screens = containerRef.current.querySelectorAll('.concept-card-screen');
 
       screens.forEach((screen) => {
-        gsap.to(screen, {
-          y: -24,
-          ease: 'none',
+        gsap.from(screen, {
+          opacity: 0,
+          y: 16,
+          duration: 0.6,
+          ease: 'power2.out',
           scrollTrigger: {
             trigger: screen.closest('.concept-card'),
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
+            start: 'top 85%',
+            once: true,
           },
         });
       });
@@ -232,36 +233,25 @@ export const Work: React.FC = () => {
                     </span>
                   </div>
 
-                  {/* Screenshot Viewport */}
+                  {/* Screenshot Viewport — full uncropped image */}
                   <div
+                    className="concept-screen-inner"
                     style={{
                       width: '100%',
-                      aspectRatio: '3 / 2',
-                      position: 'relative',
-                      overflow: 'hidden',
                       backgroundColor: 'var(--color-surface)',
+                      lineHeight: 0,
                     }}
                   >
-                    <div
-                      className="concept-screen-inner"
+                    <img
+                      src={proj.imageSrc}
+                      alt={proj.imageAlt}
+                      loading="lazy"
                       style={{
                         width: '100%',
-                        height: 'calc(100% + 24px)',
+                        height: 'auto',
+                        display: 'block',
                       }}
-                    >
-                      <img
-                        src={proj.imageSrc}
-                        alt={proj.imageAlt}
-                        loading="lazy"
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'cover',
-                          objectPosition: 'top center',
-                          display: 'block',
-                        }}
-                      />
-                    </div>
+                    />
                   </div>
                 </div>
               </div>
